@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Weather Dashboard - Ghana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌤️</text></svg>">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <img src="agricom.png" alt="Agricom Logo" class="logo">
+                <div class="header-text">
+                    <h1><i class="fas fa-cloud-sun"></i> Agricom Weather Monitor</h1>
+                    <p>Comprehensive weather insights for all 16 regions of Ghana. Click on any regional capital or anywhere on the map for detailed forecasts.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <button class="btn" onclick="toggleCustomCoords()"><i class="fas fa-map-marker-alt"></i> Custom Coordinates</button>
+            <button class="btn" onclick="clearWeather()"><i class="fas fa-trash-alt"></i> Clear Data</button>
+        </div>
+
+        <div id="customCoordsForm" class="custom-coords-form" style="display: none;">
+            <h3><i class="fas fa-map-pin"></i> Enter Custom Coordinates</h3>
+            <div class="form-group">
+                <label for="latitude">Latitude:</label>
+                <input type="number" id="latitude" placeholder="e.g., 5.5560" step="0.0001" min="-90" max="90">
+            </div>
+            <div class="form-group">
+                <label for="longitude">Longitude:</label>
+                <input type="number" id="longitude" placeholder="e.g., -0.1969" step="0.0001" min="-180" max="180">
+            </div>
+            <button class="btn" onclick="getWeatherForCustomCoords()"><i class="fas fa-cloud-sun"></i> Get Weather</button>
+        </div>
+
+        <div class="content-grid">
+            <div class="map-container">
+                <h3><i class="fas fa-map"></i> Map of Ghana</h3>
+                <div id="map"></div>
+            </div>
+
+            <div class="weather-info">
+                <div id="locationInfo"></div>
+                <div id="currentWeather"></div>
+                <div id="loading" class="loading" style="display: none;">
+                    <div><i class="fas fa-spinner fa-spin"></i> Loading weather data...</div>
+                </div>
+                <div id="error" class="error" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div id="forecastContainer" class="forecast-container" style="display: none;">
+            <h3><i class="fas fa-calendar-alt"></i> 5-Day Forecast</h3>
+            <div id="forecast" class="forecast-grid"></div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
